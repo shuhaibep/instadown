@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7044C8">
+<title>InstaDown</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f6ff;
+  color: #252039;
+}
+header {
+  background: white;
+  padding: 24px;
+  text-align: center;
+  color: #7044c8;
+  font-size: 28px;
+  font-weight: bold;
+  box-shadow: 0 2px 10px #ddd;
+}
+main {
+  max-width: 450px;
+  margin: 65px auto;
+  padding: 25px;
+  text-align: center;
+}
+.logo {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+h1 { color: #7044c8; }
+p { color: #777; line-height: 1.6; }
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #d8ccef;
+  border-radius: 12px;
+  font-size: 15px;
+  margin: 20px 0 12px;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  background: #7044c8;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: bold;
+}
+#message {
+  margin-top: 20px;
+  font-size: 14px;
+}
+footer {
+  text-align: center;
+  color: #999;
+  padding: 25px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header>InstaDown</header>
+<main>
+<div class="logo">⬇️</div>
+<h1>Download Your Videos</h1>
+<p>Paste a direct video link to save a video you own or have permission to download.</p>
+
+<input id="videoLink" type="url"
+placeholder="Paste your video link here">
+
+<button onclick="downloadVideo()">Get Video</button>
+
+<div id="message"></div>
+</main>
+<footer>InstaDown © 2026</footer>
+
+<script>
+function downloadVideo() {
+  const link = document.getElementById("videoLink").value.trim();
+  const message = document.getElementById("message");
+
+  if (!link) {
+    message.textContent = "Please paste a video link first.";
+    return;
+  }
+
+  try {
+    const url = new URL(link);
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      throw new Error();
+    }
+
+    if (url.hostname.includes("instagram.com")) {
+      message.textContent =
+        "Instagram links need an authorized video source. This version cannot extract Instagram videos yet.";
+      return;
+    }
+
+    message.innerHTML =
+      "Opening your video link. If it is a direct video URL, you can save it using your browser.";
+    window.open(url.href, "_blank");
+  } catch (error) {
+    message.textContent = "Please enter a valid video link.";
+  }
+}
+</script>
+</body>
+</html>
